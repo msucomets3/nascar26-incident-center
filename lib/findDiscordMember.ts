@@ -38,7 +38,15 @@ export async function findDiscordMember(
   const members =
     await response.json();
 
-  const match =
+  console.log(
+  "MEMBERS FOUND:",
+  JSON.stringify(
+    members,
+    null,
+    2
+  )
+);
+    const match =
     members.find(
       (member: any) =>
         member.nick ===
@@ -48,11 +56,22 @@ export async function findDiscordMember(
           displayName
     );
 
-  if (!match) {
-    return null;
-  }
+if (!match) {
+  console.log(
+    "NO MATCH FOR:",
+    displayName
+  );
 
-  return {
+  return null;
+}
+
+console.log(
+  "MATCH FOUND:",
+  match.user.username,
+  match.nick
+);
+
+return {
     id: match.user.id,
     username:
       match.user.username,
