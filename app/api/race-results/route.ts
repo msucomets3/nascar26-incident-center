@@ -149,6 +149,7 @@ if (testMode) {
     roleId =
       "1493809179012366419";
   }
+
 } else if (
   type ===
   "race-preview"
@@ -176,35 +177,10 @@ if (testMode) {
       "1493809179012366419";
   }
 
- } else if (
+} else if (
   type ===
   "schedule"
 ) {
-
-} else if (
-  type ===
-  "rosters"
-) {
-  if (
-    series ===
-    "Redline Cup Series"
-  ) {
-    channelId =
-      "1544092654227161148";
-  } else if (
-    series ===
-    "Grand National Series"
-  ) {
-    channelId =
-      "1504179243817504819";
-  } else if (
-    series ===
-    "Rapid Response Truck Series"
-  ) {
-    channelId =
-      "1544093017554554930";
-  } 
-    
   if (
     series ===
     "Redline Cup Series"
@@ -232,7 +208,31 @@ if (testMode) {
 
     roleId =
       "1493809179012366419";
-  } 
+  }
+
+} else if (
+  type ===
+  "rosters"
+) {
+  if (
+    series ===
+    "Redline Cup Series"
+  ) {
+    channelId =
+      "1544092654227161148";
+  } else if (
+    series ===
+    "Grand National Series"
+  ) {
+    channelId =
+      "1504179243817504819";
+  } else if (
+    series ===
+    "Rapid Response Truck Series"
+  ) {
+    channelId =
+      "1544093017554554930";
+  }
 
 } else if (
   series ===
@@ -243,6 +243,7 @@ if (testMode) {
 
   roleId =
     "1488331337428373614";
+
 } else if (
   series ===
   "Grand National Series"
@@ -252,12 +253,13 @@ if (testMode) {
 
   roleId =
     "1488331424791793736";
+
 } else if (
   series ===
   "Rapid Response Truck Series"
 ) {
   channelId =
-  "1544428401346084964";
+    "1544428401346084964";
 
   roleId =
     "1493809179012366419";
