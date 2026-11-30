@@ -37,15 +37,23 @@ export async function findDiscordMember(
 
   const members =
     await response.json();
+    console.log(
+  "SEARCH QUERY:",
+  displayName
+);
 
   console.log(
-  "MEMBERS FOUND:",
-  JSON.stringify(
-    members,
-    null,
-    2
+  "SEARCH RESULTS:",
+  members.map(
+    (member: any) => ({
+      username:
+        member.user?.username,
+      nickname:
+        member.nick,
+    })
   )
 );
+
     const match =
     members.find(
       (member: any) =>
