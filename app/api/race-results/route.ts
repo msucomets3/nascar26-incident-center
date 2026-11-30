@@ -1,4 +1,5 @@
 import { sendDiscordResults } from "../../../lib/sendDiscordResults";
+import { findDiscordMember } from "../../../lib/findDiscordMember";
 import { NextResponse } from "next/server";
 
 export async function POST(
@@ -295,12 +296,34 @@ if (
   );
 }
 
-  const content =
+let finalMessage =
+  `${message}`;
+
+if (
+  type === "race-results" &&
+  typeof winnerName ===
+    "string"
+) {
+  const winner =
+    await findDiscordMember(
+      winnerName
+    );
+
+  if (winner) {
+    finalMessage =
+      finalMessage.replaceAll(
+        winnerName,
+        `<@${winner.id}>`
+      );
+  }
+}
+
+const content =
   type === "rosters"
-    ? `${message}`
+    ? finalMessage
     : `<@&${roleId}>
 
-${message}`;
+${finalMessage}`;
 
 await sendDiscordResults(
   content,
