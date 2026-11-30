@@ -59,6 +59,9 @@ const match =
     (member: any) =>
       member.nick ===
         displayName ||
+      member.nick?.startsWith(
+        `${displayName} (`
+      ) ||
       member.user
         ?.global_name ===
         displayName ||
