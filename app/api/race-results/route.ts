@@ -65,7 +65,9 @@ if (
   type !==
     "race-preview" &&
   type !==
-    "schedule"
+    "schedule" &&
+  type !==
+    "rosters"
 ) {
 
   return NextResponse.json(
@@ -178,6 +180,31 @@ if (testMode) {
   type ===
   "schedule"
 ) {
+
+} else if (
+  type ===
+  "rosters"
+) {
+  if (
+    series ===
+    "Redline Cup Series"
+  ) {
+    channelId =
+      "1544092654227161148";
+  } else if (
+    series ===
+    "Grand National Series"
+  ) {
+    channelId =
+      "1504179243817504819";
+  } else if (
+    series ===
+    "Rapid Response Truck Series"
+  ) {
+    channelId =
+      "1544093017554554930";
+  } 
+    
   if (
     series ===
     "Redline Cup Series"
@@ -252,10 +279,29 @@ const validFiles =
       file instanceof File
   );
 
-await sendDiscordResults(
-  `<@&${roleId}>
+const fingerprint =
+  formData.get(
+    "fingerprint"
+  );
 
-${message}`,
+if (
+  type === "rosters"
+) {
+  console.log(
+    "FINGERPRINT:",
+    fingerprint
+  );
+}
+
+  const content =
+  type === "rosters"
+    ? `${message}`
+    : `<@&${roleId}>
+
+${message}`;
+
+await sendDiscordResults(
+  content,
   channelId,
   validFiles
 );
