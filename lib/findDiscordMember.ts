@@ -54,15 +54,18 @@ export async function findDiscordMember(
   )
 );
 
-    const match =
-    members.find(
-      (member: any) =>
-        member.nick ===
-          displayName ||
-        member.user
-          ?.username ===
-          displayName
-    );
+const match =
+  members.find(
+    (member: any) =>
+      member.nick ===
+        displayName ||
+      member.user
+        ?.global_name ===
+        displayName ||
+      member.user
+        ?.username ===
+        displayName
+  );
 
 if (!match) {
   console.log(
