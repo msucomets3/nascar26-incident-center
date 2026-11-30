@@ -165,3 +165,46 @@ Added error handling for:
   - off-week announcements with no images
 - Successfully tested:
   Claude → Incident Center → Race Control → Discord
+
+  ### Apollo Check-In Synchronization
+
+- Created Race Control Listener project.
+- Deployed Race Control Listener to Railway.
+- Connected Race Control to Discord Gateway.
+- Added Apollo check-in monitoring.
+- Extracted:
+  - Series
+  - Race Number
+  - Track
+  - Accepted Drivers
+  - Declined Drivers
+  - Tentative Drivers
+  - Reserve Drivers
+- Added Discord ID, username, and display name resolution.
+- Connected Race Control Listener to Claude Routine.
+- Successfully updated Points App automatically from Apollo check-ins.
+
+### Production Fixes
+
+- Corrected Rapid Response Truck standings channel ID.
+- Added Race Control access to standings channels.
+- Added Race Control access to league-racing-chat.
+
+### Apollo Check-In Synchronization
+
+- Created Race Control Listener project.
+- Deployed Race Control Listener to Railway.
+- Connected Race Control to Discord Gateway.
+- Added Apollo check-in monitoring.
+- Added extraction of:
+  - Series
+  - Race Number
+  - Track
+  - Accepted Drivers
+  - Declined Drivers
+  - Tentative Drivers
+  - Reserve Drivers
+- Added Discord ID, username, and display name resolution.
+- Connected Race Control Listener to Claude Routine.
+- Added 10-minute debounce to reduce unnecessary sync events.
+- Successfully updated Points App automatically from Apollo check-ins.

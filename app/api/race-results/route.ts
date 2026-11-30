@@ -63,8 +63,11 @@ if (
   type !==
     "race-results" &&
   type !==
-    "race-preview"
+    "race-preview" &&
+  type !==
+    "schedule"
 ) {
+
   return NextResponse.json(
     {
       ok: false,
@@ -170,6 +173,40 @@ if (testMode) {
     roleId =
       "1493809179012366419";
   }
+
+ } else if (
+  type ===
+  "schedule"
+) {
+  if (
+    series ===
+    "Redline Cup Series"
+  ) {
+    channelId =
+      "1443812408727699622";
+
+    roleId =
+      "1488331337428373614";
+  } else if (
+    series ===
+    "Grand National Series"
+  ) {
+    channelId =
+      "1457132034169376810";
+
+    roleId =
+      "1488331424791793736";
+  } else if (
+    series ===
+    "Rapid Response Truck Series"
+  ) {
+    channelId =
+      "1493795722624110625";
+
+    roleId =
+      "1493809179012366419";
+  } 
+
 } else if (
   series ===
   "Redline Cup Series"
