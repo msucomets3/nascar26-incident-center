@@ -351,6 +351,11 @@ const content =
 
 ${finalMessage}`;
 
+console.log(
+  "FINAL MESSAGE:",
+  finalMessage
+);
+
 await sendDiscordResults(
   content,
   channelId,
