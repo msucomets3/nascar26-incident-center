@@ -45,6 +45,11 @@ export async function POST(
       "winnerName"
     );
 
+    const pointsLeaderName =
+  formData.get(
+    "pointsLeaderName"
+  );
+
   const message =
     formData.get(
       "message"
@@ -300,21 +305,42 @@ let finalMessage =
   `${message}`;
 
 if (
-  type === "race-results" &&
-  typeof winnerName ===
-    "string"
+  type === "race-results"
 ) {
-  const winner =
-    await findDiscordMember(
-      winnerName
-    );
-
-  if (winner) {
-    finalMessage =
-      finalMessage.replaceAll(
-        winnerName,
-        `<@${winner.id}>`
+  if (
+    typeof winnerName ===
+    "string"
+  ) {
+    const winner =
+      await findDiscordMember(
+        winnerName
       );
+
+    if (winner) {
+      finalMessage =
+        finalMessage.replaceAll(
+          winnerName,
+          `<@${winner.id}>`
+        );
+    }
+  }
+
+  if (
+    typeof pointsLeaderName ===
+    "string"
+  ) {
+    const pointsLeader =
+      await findDiscordMember(
+        pointsLeaderName
+      );
+
+    if (pointsLeader) {
+      finalMessage =
+        finalMessage.replaceAll(
+          pointsLeaderName,
+          `<@${pointsLeader.id}>`
+        );
+    }
   }
 }
 
