@@ -689,6 +689,7 @@ await loadMessages(
         <video
           controls
           playsInline
+          preload="metadata"
           style={{
             width: "100%",
             borderRadius:

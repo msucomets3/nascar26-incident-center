@@ -117,3 +117,12 @@ Old:
 
 New:
 1572637024861683875
+
+
+Future Project:
+Evaluate Supabase RLS policies
+for:
+- tickets
+- ticket_messages
+- ticket_videos
+- admin_notes
