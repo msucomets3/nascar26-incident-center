@@ -30,9 +30,11 @@ export async function POST(
       await request.json();
 
     const {
-      submissionId,
-      stage1_path,
-    } = body;
+  submissionId,
+  stage1_path,
+  stage2_path,
+  final1_path,
+} = body;
 
     const { error } =
       await supabaseAdmin
@@ -40,8 +42,11 @@ export async function POST(
           "race_submissions"
         )
         .update({
-          stage1_path,
-        })
+  stage1_path,
+  stage2_path,
+  final1_path,
+})
+
         .eq(
           "id",
           submissionId
