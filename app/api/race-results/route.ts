@@ -73,8 +73,11 @@ if (
   type !==
     "schedule" &&
   type !==
-    "rosters"
+    "rosters" &&
+  type !==
+    "admin-alert"
 ) {
+
 
   return NextResponse.json(
     {
@@ -241,6 +244,13 @@ if (testMode) {
   }
 
 } else if (
+  type ===
+  "admin-alert"
+) {
+  channelId =
+    "1577740549983572259";
+
+} else if (
   series ===
   "Redline Cup Series"
 ) {
@@ -345,8 +355,9 @@ if (
 }
 
 const content =
-  type === "rosters"
-    ? finalMessage
+  type === "rosters" ||
+  type === "admin-alert"
+    ? `${finalMessage}`
     : `<@&${roleId}>
 
 ${finalMessage}`;
