@@ -34,17 +34,22 @@ export async function POST(
   stage1_path,
   stage2_path,
   final1_path,
+  final2_path,
+  final3_path,
 } = body;
+
 
     const { error } =
       await supabaseAdmin
         .from(
           "race_submissions"
         )
-        .update({
+.update({
   stage1_path,
   stage2_path,
   final1_path,
+  final2_path,
+  final3_path,
 })
 
         .eq(
