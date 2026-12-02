@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { supabase } from "../../../../lib/supabase";
+import { supabaseAdmin } from "../../../../lib/supabaseAdmin";
 
 export async function POST(
   request: Request
@@ -72,7 +72,7 @@ export async function POST(
     const {
       error
     } =
-      await supabase.storage
+      await supabaseAdmin.storage
         .from(
           "race-submissions"
         )
