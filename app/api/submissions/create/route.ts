@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { supabase } from "../../../../lib/supabase";
+import { supabaseAdmin } from "../../../../lib/supabaseAdmin";
 
 export async function POST(
   request: Request
@@ -29,20 +29,67 @@ export async function POST(
     const body =
       await request.json();
 
-    const {
-      series,
-      race,
-      submittedBy,
-      dnf_dq,
-      admins,
-      subs,
-      notes,
-    } = body;
+const {
+  series,
+  race,
+  submittedBy,
+  dnf_dq,
+  admins,
+  subs,
+  notes,
+  test,
+} = body;
+
+if (!test) {
+  const cutoff =
+    new Date(
+      Date.now() -
+      15 * 60 * 1000
+    ).toISOString();
+
+  const {
+    data: existing,
+    error: existingError,
+  } = await supabaseAdmin
+    .from(
+      "race_submissions"
+    )
+    .select("id")
+    .eq(
+      "series",
+      series
+    )
+    .eq(
+      "race",
+      race
+    )
+    .gte(
+      "created_at",
+      cutoff
+    )
+    .limit(1);
+
+  if (
+    !existingError &&
+    existing &&
+    existing.length > 0
+  ) {
+    return NextResponse.json(
+      {
+        ok: false,
+        duplicate: true,
+      },
+      {
+        status: 409,
+      }
+    );
+  }
+}
 
     const {
       data,
       error,
-    } = await supabase
+    } = await supabaseAdmin
       .from("race_submissions")
       .insert({
         series,
