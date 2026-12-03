@@ -1,6 +1,7 @@
 import { sendDiscordResults } from "../../../lib/sendDiscordResults";
 import { findDiscordMember } from "../../../lib/findDiscordMember";
 import { NextResponse } from "next/server";
+import { supabaseAdmin } from "../../../lib/supabaseAdmin";
 
 export async function POST(
   request: Request
@@ -59,6 +60,16 @@ export async function POST(
   formData.get(
     "type"
   );
+
+const submissionId =
+  formData.get(
+    "submissionId"
+  );
+
+const status =
+  formData.get(
+    "status"
+  );  
 
 console.log(
   "TYPE:",
@@ -291,6 +302,31 @@ if (testMode) {
     }
   );
 }
+
+if (
+  type === "admin-alert" &&
+  typeof submissionId === "string" &&
+  typeof status === "string"
+) {
+  await supabaseAdmin
+    .from(
+      "race_submissions"
+    )
+    .update({
+      status
+    })
+    .eq(
+      "id",
+      submissionId
+    );
+
+  console.log(
+    "Submission unlocked:",
+    submissionId,
+    status
+  );
+}
+
 const validFiles =
   files.filter(
     (file): file is File =>
