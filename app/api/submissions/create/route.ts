@@ -48,26 +48,30 @@ if (!test) {
     ).toISOString();
 
   const {
-    data: existing,
-    error: existingError,
-  } = await supabaseAdmin
-    .from(
-      "race_submissions"
-    )
-    .select("id")
-    .eq(
-      "series",
-      series
-    )
-    .eq(
-      "race",
-      race
-    )
-    .gte(
-      "created_at",
-      cutoff
-    )
-    .limit(1);
+  data: existing,
+  error: existingError,
+} = await supabaseAdmin
+  .from(
+    "race_submissions"
+  )
+  .select("id")
+  .eq(
+    "series",
+    series
+  )
+  .eq(
+    "race",
+    race
+  )
+  .eq(
+    "status",
+    "pending"
+  )
+  .gte(
+    "created_at",
+    cutoff
+  )
+  .limit(1);
 
   if (
     !existingError &&
